@@ -74,3 +74,29 @@ targets:
       BUNDLE_LOADER: $(TEST_HOST)
       DEVELOPMENT_TEAM: ""
       CODE_SIGN_STYLE: Automatic
+schemes:
+  RecallRx:
+    management:
+      shared: true
+    build:
+      targets:
+        RecallRx: all
+        RecallRxTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      coverageTargets:
+        - RecallRx
+      targets:
+        - name: RecallRxTests
+          parallelizable: false
+      environmentVariables:
+        RECALLRX_TESTING: "1"
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
